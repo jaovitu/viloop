@@ -1,0 +1,109 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ProjectStatus {
+  DRAFT
+  GENERATING
+  READY
+  RENDERING
+  COMPLETED
+  FAILED
+}
+
+enum MotionEffect {
+  ZOOM_IN
+  ZOOM_OUT
+  ZOOM_THROUGH
+  PAN_LEFT
+  PAN_RIGHT
+  STATIC
+}
+
+enum JobType {
+  GENERATE_VOICE
+  GENERATE_SCENES
+  RENDER_VIDEO
+}
+
+enum JobStatus {
+  QUEUED
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+model User {
+  id           String        @id @default(cuid())
+  email        String        @unique
+  name         String?
+  passwordHash String?
+  credits      Int           @default(100)
+  projects     Project[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model Project {
+  id                String        @id @default(cuid())
+  userId            String
+  user              User          @relation(fields: [userId], references: [id], onDelete: Restrict)
+  title             String
+  topic             String
+  niche             String
+  language          String        @default("pt-BR")
+  visualStyle       String
+  targetDurationSec Int           @default(45)
+  voiceId           String?
+  captionConfig     Json?         // { preset, highlightColor, fontSize, positionY }
+  musicTrackKey     String?
+  musicVolume       Float         @default(0.15)
+  status            ProjectStatus @default(DRAFT)
+  outputVideoKey    String?       // Chave do MP4 final no S3
+  scenes            Scene[]
+  jobs              RenderJob[]
+  deletedAt         DateTime?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  @@index([userId, deletedAt])
+}
+
+model Scene {
+  id            String       @id @default(cuid())
+  projectId     String
+  project       Project      @relation(fields: [projectId], references: [id], onDelete: Restrict)
+  order         Int
+  label         String       // Ex: "Gancho", "Contexto", "Tensão", "Fecho"
+  narrationText String
+  visualPrompt  String
+  audioKey      String?      // Chave S3 do áudio do bloco
+  durationMs    Int?
+  timestamps    Json?        // WordTimestamp[] — editável pelo usuário na Etapa 4
+  mediaKey      String?      // Chave S3 da imagem/vídeo 9:16
+  mediaType     String       @default("image") // "image" | "video"
+  motionEffect  MotionEffect @default(ZOOM_IN)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  @@index([projectId, order])
+}
+
+model RenderJob {
+  id         String    @id @default(cuid())
+  projectId  String?
+  project    Project?  @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  type       JobType
+  status     JobStatus @default(QUEUED)
+  progress   Int       @default(0) // 0..100
+  error      String?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@index([projectId])
+}

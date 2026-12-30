@@ -1,0 +1,25 @@
+{
+  "name": "viloop",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "clean": "turbo run clean",
+    "db:generate": "pnpm --filter @viloop/api db:generate",
+    "db:migrate": "pnpm --filter @viloop/api db:migrate",
+    "db:push": "pnpm --filter @viloop/api db:push",
+    "db:studio": "pnpm --filter @viloop/api db:studio",
+    "video:studio": "pnpm --filter @viloop/video studio"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.18",
+    "typescript": "^5.9.3"
+  }
+}

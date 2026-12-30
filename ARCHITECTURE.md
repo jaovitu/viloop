@@ -217,7 +217,7 @@ model User {
 model Project {
   id                String        @id @default(cuid())
   userId            String
-  user              User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user              User          @relation(fields: [userId], references: [id], onDelete: Restrict)
   title             String
   topic             String
   niche             String
@@ -232,16 +232,17 @@ model Project {
   outputVideoKey    String?       // Chave do MP4 final no S3
   scenes            Scene[]
   jobs              RenderJob[]
+  deletedAt         DateTime?
   createdAt         DateTime      @default(now())
   updatedAt         DateTime      @updatedAt
 
-  @@index([userId])
+  @@index([userId, deletedAt])
 }
 
 model Scene {
   id            String       @id @default(cuid())
   projectId     String
-  project       Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  project       Project      @relation(fields: [projectId], references: [id], onDelete: Restrict)
   order         Int
   label         String       // Ex: "Gancho", "Contexto", "Tensão", "Fecho"
   narrationText String
@@ -260,8 +261,8 @@ model Scene {
 
 model RenderJob {
   id         String    @id @default(cuid())
-  projectId  String
-  project    Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId  String?
+  project    Project?  @relation(fields: [projectId], references: [id], onDelete: SetNull)
   type       JobType
   status     JobStatus @default(QUEUED)
   progress   Int       @default(0) // 0..100
