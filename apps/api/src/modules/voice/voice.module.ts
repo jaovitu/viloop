@@ -1,4 +1,8 @@
 import { Module } from '@nestjs/common';
+import { TtsModule } from '../../infra/tts/tts.module';
 
-@Module({})
+@Module({
+  imports: [TtsModule],
+  exports: [TtsModule],
+})
 export class VoiceModule {}

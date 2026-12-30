@@ -1,4 +1,8 @@
 import { Module } from '@nestjs/common';
+import { LlmModule } from '../../infra/llm/llm.module';
 
-@Module({})
+@Module({
+  imports: [LlmModule],
+  exports: [LlmModule],
+})
 export class ScriptModule {}
