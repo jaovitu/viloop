@@ -1,4 +1,4 @@
-import { AbsoluteFill } from 'remotion';
+import { AbsoluteFill, Img, OffthreadVideo } from 'remotion';
 import type { VideoCompositionScene } from '../types';
 import { MotionWrapper } from './MotionWrapper';
 
@@ -7,6 +7,12 @@ export interface SceneLayerProps {
 }
 
 export const SceneLayer = ({ scene }: SceneLayerProps) => {
+  const mediaStyle = {
+    width: '100%',
+    height: '100%',
+    objectFit: 'cover' as const,
+  };
+
   return (
     <MotionWrapper motionEffect={scene.motionEffect}>
       <AbsoluteFill
@@ -15,7 +21,15 @@ export const SceneLayer = ({ scene }: SceneLayerProps) => {
           alignItems: 'center',
           justifyContent: 'center',
         }}
-      />
+      >
+        {scene.mediaUrl ? (
+          scene.mediaType === 'video' ? (
+            <OffthreadVideo src={scene.mediaUrl} style={mediaStyle} />
+          ) : (
+            <Img src={scene.mediaUrl} style={mediaStyle} />
+          )
+        ) : null}
+      </AbsoluteFill>
     </MotionWrapper>
   );
 };
