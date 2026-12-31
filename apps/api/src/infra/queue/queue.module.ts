@@ -1,13 +1,13 @@
 import { BullModule } from '@nestjs/bullmq';
-import { Module } from '@nestjs/common';
+import { Global, Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { JOB_QUEUE } from '../../common/ports/job-queue.port';
+import { BullmqJobQueueAdapter } from './bullmq-job-queue.adapter';
+import { QUEUE_NAMES } from './queue.constants';
 
-export const QUEUE_NAMES = {
-  VOICE: 'voice-generation',
-  SCENES: 'scenes-generation',
-  RENDER: 'video-render',
-} as const;
+export { QUEUE_NAMES };
 
+@Global()
 @Module({
   imports: [
     BullModule.forRootAsync({
@@ -21,7 +21,18 @@ export const QUEUE_NAMES = {
         },
       }),
     }),
+    BullModule.registerQueue(
+      { name: QUEUE_NAMES.VOICE },
+      { name: QUEUE_NAMES.SCENES },
+      { name: QUEUE_NAMES.RENDER },
+    ),
   ],
-  exports: [BullModule],
+  providers: [
+    {
+      provide: JOB_QUEUE,
+      useClass: BullmqJobQueueAdapter,
+    },
+  ],
+  exports: [BullModule, JOB_QUEUE],
 })
 export class QueueModule {}
