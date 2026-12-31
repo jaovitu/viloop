@@ -6,7 +6,7 @@ const SRC_ROOT = join(__dirname, '..');
 const INFRA_ROOT = join(SRC_ROOT, 'infra');
 
 const FORBIDDEN_IMPORT =
-  /(?:from\s+|require\()\s*['"](@aws-sdk\/[^'"]+|openai|elevenlabs|@elevenlabs\/[^'"]+|@google\/generative-ai|@google\/genai|replicate|@prisma\/client|bullmq|@nestjs\/bullmq)['"]/;
+  /(?:from\s+|require\()\s*['"](@aws-sdk\/[^'"]+|openai|elevenlabs|@elevenlabs\/[^'"]+|@google\/generative-ai|@google\/genai|replicate|@prisma\/client|bullmq|@nestjs\/bullmq|@remotion\/renderer|@remotion\/bundler)['"]/;
 
 function collectSourceFiles(dir: string): string[] {
   const entries = readdirSync(dir);

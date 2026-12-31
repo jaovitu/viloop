@@ -25,6 +25,7 @@ describe('Infra modules', () => {
             () => ({
               AWS_REGION: 'us-east-1',
               AWS_S3_BUCKET: 'viloop-media-test',
+              STORAGE_DRIVER: 's3',
             }),
           ],
         }),
