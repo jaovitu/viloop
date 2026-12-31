@@ -1,1 +1,69 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-canvas: #09090b;
+  --color-surface: #111113;
+  --color-raised: #16161a;
+  --color-header: #0d0d10;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-strong: rgb(255 255 255 / 0.12);
+  --color-ink: #fafafa;
+  --color-mute: #a1a1aa;
+  --color-dim: #71717a;
+  --color-faint: #52525b;
+  --color-accent: #7c3aed;
+  --color-accent-soft: rgb(124 58 237 / 0.16);
+  --color-sync: #3b82f6;
+  --color-danger: #f87171;
+  --color-ok: #34d399;
+  --color-warn: #fbbf24;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: #09090b;
+  color: #fafafa;
+}
+
+body {
+  font-family: var(--font-sans);
+  letter-spacing: -0.011em;
+}
+
+::selection {
+  background: rgb(124 58 237 / 0.35);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+input[type='range'] {
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: #27272a;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #fafafa;
+  border: 1px solid rgb(255 255 255 / 0.2);
+}
+
+textarea,
+input,
+button {
+  font: inherit;
+}
